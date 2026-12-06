@@ -8,66 +8,46 @@
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="brand">
-            <div class="brand-mark">GL</div>
-            <div>
-                <h2>GymLog</h2>
-                <p>Personal Workout Tracker</p>
-            </div>
-        </div>
-        <span class="project-tag">Mini Project</span>
+    <header>
+        <h2>Gym Workout Logger</h2>
     </header>
 
     <main class="container">
 
         <section class="welcome">
             <div>
-                <p class="eyebrow">YOUR TRAINING DASHBOARD</p>
-                <h1>Track today's progress.</h1>
-                <p>Log your exercises and keep your gym routine on track.</p>
+                <h1>Welcome!</h1>
+                <p>Keep a record of your daily gym activity.</p>
             </div>
-            <span id="todayDate" class="date-badge"></span>
+            <span id="todayDate"></span>
         </section>
 
-        <!-- Workout Statistics -->
         <section class="stats">
-
-            <div class="stat-card">
-                <p>Workouts Logged</p>
+            <div class="card">
+                <p>Total Workouts</p>
                 <h2 id="totalWorkouts">0</h2>
             </div>
 
-            <div class="stat-card">
-                <p>Sets Completed</p>
+            <div class="card">
+                <p>Total Sets</p>
                 <h2 id="totalSets">0</h2>
             </div>
 
-            <div class="stat-card">
-                <p>Training Volume</p>
+            <div class="card">
+                <p>Total Volume</p>
                 <h2 id="totalVolume">0</h2>
                 <span>KG</span>
             </div>
-
         </section>
 
-        <!-- Workout Form and Timer -->
-        <section class="main-grid">
-
+        <section class="columns">
             <div class="panel">
-                <div class="panel-title">
-                    <div>
-                        <p class="panel-kicker">WORKOUT ENTRY</p>
-                        <h2>Add Workout</h2>
-                    </div>
-                    <span class="simple-icon">+</span>
-                </div>
+                <h2>Add Workout</h2>
 
                 <form id="workoutForm">
-
                     <label for="exercise">Exercise Name</label>
 
-                    <div class="exercise-search">
+                    <div class="exercise-box">
                         <input type="text" id="exercise"
                             placeholder="Enter exercise name"
                             autocomplete="off" required>
@@ -112,63 +92,20 @@
                     <label for="workoutDate">Date</label>
                     <input type="date" id="workoutDate" required>
 
-                    <button type="submit" class="primary-btn">
-                        Add Workout
-                    </button>
-
+                    <button type="submit" class="primary-btn">Add Workout</button>
                     <p id="formMessage" class="message"></p>
-
                 </form>
             </div>
-
-            <!-- Rest Timer -->
-            <div class="panel timer-panel">
-
-                <p class="panel-kicker">BETWEEN SETS</p>
-                <h2>Rest Timer</h2>
-                <p class="timer-description">Take a break between your sets.</p>
-
-                <div class="timer-circle">
-                    <h1 id="timerDisplay">01:30</h1>
-                    <p>MINUTES : SECONDS</p>
-                </div>
-
-                <div class="timer-settings">
-                    <button type="button" class="time-btn" data-time="60">1 Min</button>
-                    <button type="button" class="time-btn active" data-time="90">90 Sec</button>
-                    <button type="button" class="time-btn" data-time="120">2 Min</button>
-                    <button type="button" class="time-btn" data-time="180">3 Min</button>
-                </div>
-
-                <div class="timer-controls">
-                    <button type="button" id="startTimer" class="primary-btn">Start</button>
-                    <button type="button" id="pauseTimer" class="secondary-btn">Pause</button>
-                    <button type="button" id="resetTimer" class="secondary-btn">Reset</button>
-                </div>
-
-                <p id="timerMessage">Ready for your next set?</p>
-
-            </div>
-
         </section>
 
-        <!-- Workout History -->
-        <section class="panel history-panel">
-
-            <div class="section-heading">
-                <div>
-                    <p class="panel-kicker">SAVED RECORDS</p>
-                    <h2>Workout History</h2>
-                </div>
-                <button type="button" id="clearAll" class="danger-btn">
-                    Clear All
-                </button>
+        <section class="panel history">
+            <div class="history-head">
+                <h2>Workout History</h2>
+                <button type="button" id="clearAll" class="danger-btn">Clear All</button>
             </div>
 
             <div class="filters">
-
-                <input type="text" id="searchWorkout"
-                    placeholder="Search exercise">
+                <input type="text" id="searchWorkout" placeholder="Search exercise">
 
                 <select id="filterMuscle">
                     <option value="All">All Muscle Groups</option>
@@ -183,25 +120,18 @@
                     <option>Full Body</option>
                     <option>Other</option>
                 </select>
-
             </div>
 
             <div id="workoutHistory">
-                <div class="empty-state">
+                <div class="empty">
                     <h3>No workouts yet</h3>
                     <p>Your workout records will appear here.</p>
                 </div>
             </div>
-
         </section>
-
-        <footer>
-            <p>GymLog &middot; Web Development Mini Project &middot; 2026</p>
-        </footer>
 
     </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>

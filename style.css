@@ -1,65 +1,23 @@
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    background: #eef3f3;
-    color: #1f2a31;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #333;
 }
 
-/* Header */
-
-.site-header {
-    min-height: 74px;
-    background: #123b45;
-    padding: 12px max(5%, 35px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #fff;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.brand-mark {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 2px solid #8bd3c7;
-    color: #8bd3c7;
-    font-weight: bold;
-    font-size: 13px;
+header {
+    background: #333;
+    color: white;
+    padding: 18px;
 }
 
 header h2 {
     margin: 0;
-    font-size: 21px;
-    font-weight: 600;
-    color: #fff;
 }
-
-.brand p {
-    margin: 2px 0 0;
-    font-size: 11px;
-    color: #b6d5d2;
-}
-
-.project-tag {
-    border: 1px solid #5f8990;
-    color: #d4e8e5;
-    padding: 5px 9px;
-    font-size: 12px;
-}
-
-/* Main container */
 
 .container {
     width: 92%;
@@ -67,140 +25,86 @@ header h2 {
     margin: 30px auto;
 }
 
-/* Welcome section */
-
+/* Welcome Section */
 .welcome {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
-}
-
-.welcome h1 {
-    font-size: 29px;
-    margin: 0 0 7px;
-    color: #123b45;
-}
-
-.welcome p {
-    margin: 0;
-    color: #5d6d72;
-}
-
-.eyebrow, .panel-kicker {
-    font-size: 11px !important;
-    letter-spacing: 1px;
-    font-weight: bold;
-    color: #328477 !important;
-    margin: 0 0 6px !important;
-}
-
-#todayDate {
-    color: #245e61;
-    font-size: 14px;
-}
-
-.date-badge {
-    background: #d7eee8;
-    border-left: 3px solid #328477;
-    padding: 10px 13px;
-    font-weight: bold;
-}
-
-/* Statistics */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.stat-card {
-    background: #fff;
-    border: 1px solid #d7e2e1;
-    border-radius: 7px;
-    padding: 17px;
-    border-top: 4px solid #328477;
-}
-
-.stat-card:nth-child(2) { border-top-color: #d8903c; }
-.stat-card:nth-child(3) { border-top-color: #3a6a94; }
-
-.stat-card p {
-    margin: 0;
-    color: #607176;
-    font-size: 14px;
-}
-
-.stat-card h2 {
-    color: #123b45;
-    font-size: 27px;
-    margin: 10px 0 4px;
-}
-
-/* Main sections */
-
-.main-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-}
-
-.panel {
-    background: #fff;
-    border: 1px solid #d7e2e1;
-    border-radius: 7px;
-    padding: 20px;
     margin-bottom: 20px;
 }
 
-.panel h2 {
-    margin-top: 0;
-    font-size: 21px;
-    color: #123b45;
+.welcome h1 {
+    margin: 0 0 7px;
 }
 
-.panel-title {
+.welcome p {
+    color: #666;
+}
+
+#todayDate {
+    font-size: 14px;
+}
+
+/* Statistics */
+.stats {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-.simple-icon {
-    color: #328477;
-    border: 1px solid #a8d4cb;
-    border-radius: 50%;
-    width: 27px;
-    height: 27px;
-    text-align: center;
-    line-height: 25px;
-    font-size: 22px;
+.card {
+    flex: 1;
+    background: white;
+    padding: 17px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.card p {
+    color: #666;
+}
+
+.card h2 {
+    font-size: 27px;
+}
+
+/* Main Section */
+.columns {
+    display: flex;
+    gap: 15px;
+}
+
+.panel {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.panel h2 {
+    font-size: 21px;
 }
 
 /* Form */
-
 label {
     display: block;
     margin: 12px 0 6px;
-    font-size: 14px;
     font-weight: bold;
 }
 
 input, select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #c9cdd3;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    background: white;
-    font-size: 14px;
-    color: #222;
 }
 
 input:focus, select:focus {
     outline: none;
-    border-color: #328477;
-    box-shadow: 0 0 0 2px #d7eee8;
+    border-color: #555;
 }
 
 .form-row {
@@ -214,110 +118,47 @@ input:focus, select:focus {
 
 #workoutForm .primary-btn {
     width: 100%;
-    margin-top: 16px;
+    margin-top: 15px;
 }
 
 /* Buttons */
-
 button {
     padding: 10px 15px;
     border: none;
     border-radius: 4px;
-    font-size: 14px;
     cursor: pointer;
 }
 
 .primary-btn {
-    background-color: #207368;
+    background: #333;
     color: white;
-    font-weight: bold;
 }
 
 .primary-btn:hover {
-    background-color: #155950;
+    background: #111;
 }
 
-.secondary-btn, .time-btn {
-    background-color: #e7e9ed;
+.action-btn {
+    background: #eee;
     color: #333;
-    border: 1px solid #d5d8dd;
-}
-
-.secondary-btn:hover, .time-btn:hover {
-    background-color: #d8dce2;
-}
-
-.time-btn.active {
-    background-color: #207368;
-    color: white;
-    border-color: #207368;
+    border: 1px solid #ddd;
 }
 
 .danger-btn {
-    background-color: #c74646;
+    background: #c74646;
     color: white;
 }
 
-.danger-btn:hover {
-    background-color: #a93636;
-}
-
-/* Rest Timer */
-
-.timer-panel {
-    text-align: center;
-}
-
-.timer-description {
-    color: #666;
-    font-size: 14px;
-}
-
-.timer-circle {
-    width: 165px;
-    height: 165px;
-    border: 4px solid #328477;
-    border-radius: 50%;
-    margin: 22px auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.timer-circle h1 {
-    color: #207368;
-    font-size: 36px;
-    margin: 0;
-}
-
-.timer-circle p {
-    color: #666;
-    font-size: 10px;
-}
-
-.timer-settings, .timer-controls {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin: 15px 0;
-    flex-wrap: wrap;
-}
-
-#timerMessage {
-    color: #666;
-    font-size: 14px;
-}
-
 /* Workout History */
-
-.section-heading {
+.history-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.section-heading h2 { margin-bottom: 0; }
+.history-head h2 {
+    margin-bottom: 0;
+}
 
 .filters {
     display: flex;
@@ -327,72 +168,67 @@ button {
 
 .filters input, .filters select {
     flex: 1;
+    min-width: 0;
 }
 
-.empty-state {
+.empty {
     text-align: center;
     padding: 25px;
     color: #777;
 }
 
-/* Workout cards created by JavaScript */
-
+/* Workout Cards */
 .workout-card {
-    background: #f8fbfa;
-    border: 1px solid #d7e2e1;
-    border-left: 4px solid #73b9aa;
-    border-radius: 4px;
+    background: #fafafa;
     padding: 15px;
     margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
 }
 
-.workout-top {
+.workout-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.workout-top h3 {
+.workout-head h3 {
     margin: 0 0 7px;
 }
 
 .muscle-tag {
-    color: #207368;
+    color: #666;
     font-size: 13px;
 }
 
-.workout-info {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+.details {
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 15px;
 }
 
-.info-item {
+.detail {
+    flex: 1;
+    min-width: 100px;
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
-.info-item span {
+.detail span {
     color: #777;
     font-size: 12px;
 }
 
-.info-item strong {
+.detail strong {
     font-size: 14px;
 }
 
-.card-actions {
+.actions {
     display: flex;
     gap: 8px;
     margin-top: 12px;
-}
-
-.action-btn {
-    background: #e7e9ed;
-    color: #333;
-    padding: 7px 12px;
 }
 
 .delete-btn {
@@ -406,14 +242,12 @@ button {
 
 .date-title {
     font-size: 16px;
-    color: #123b45;
     border-bottom: 1px solid #ddd;
     padding-bottom: 8px;
 }
 
-/* Exercise suggestions */
-
-.exercise-search {
+/* Exercise Suggestions */
+.exercise-box {
     position: relative;
 }
 
@@ -439,44 +273,24 @@ button {
     width: 100%;
     text-align: left;
     background: white;
-    border-radius: 0;
 }
 
 .suggestions button:hover {
     background: #eee;
 }
 
-/* Messages */
-
 .message {
     font-size: 13px;
 }
 
-/* Footer */
-
-footer {
-    text-align: center;
-    padding: 12px;
-    margin-top: 15px;
-    color: #607176;
-    font-size: 13px;
-    border-top: 1px solid #d5d5d5;
-}
-
-/* Mobile screen */
-
+/* Mobile Screen */
 @media (max-width: 700px) {
-
     .container {
         width: 94%;
     }
 
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
+    .stats, .filters {
+        flex-direction: column;
     }
 
     .welcome {
@@ -488,17 +302,7 @@ footer {
         margin-top: 10px;
     }
 
-    .filters {
-        flex-direction: column;
-    }
-
-    .workout-info {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     header {
-        padding: 12px 20px;
+        padding: 15px;
     }
-
-    .project-tag { display: none; }
 }
