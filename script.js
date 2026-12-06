@@ -1,3 +1,4 @@
+
 // HTML Elements
 const workoutForm = document.getElementById("workoutForm");
 const exerciseInput = document.getElementById("exercise");
@@ -68,17 +69,6 @@ function updateDashboard() {
 function showMessage(message, type = "success") {
     formMessage.textContent = message;
     formMessage.style.color = type === "error" ? "#dc2626" : "#16a34a";
-}
-
-// Escape HTML
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
 }
 
 // Add Workout
@@ -193,12 +183,12 @@ function renderWorkouts() {
             card.innerHTML = `
                 <div class="workout-head">
                     <div>
-                        <h3>${escapeHTML(w.exercise)}</h3>
-                        <span class="muscle-tag">${escapeHTML(w.muscleGroup)}</span>
+                        <h3 class="exercise-name"></h3>
+                        <span class="muscle-tag"></span>
                     </div>
                     <div class="actions">
                         <button class="action-btn delete-btn"
-                            data-action="delete" data-id="${escapeHTML(w.id)}">
+                            data-action="delete">
                             Delete
                         </button>
                     </div>
@@ -215,11 +205,18 @@ function renderWorkouts() {
                 </div>
 
                 <div class="actions">
-                    <button class="action-btn" data-action="addSet"
-                        data-id="${escapeHTML(w.id)}">+ Set</button>
-                    <button class="action-btn" data-action="addRep"
-                        data-id="${escapeHTML(w.id)}">+ Rep</button>
+                    <button class="action-btn" data-action="addSet">+ Set</button>
+                    <button class="action-btn" data-action="addRep">+ Rep</button>
                 </div>`;
+
+            // Insert user-provided text safely
+            card.querySelector(".exercise-name").textContent = w.exercise;
+            card.querySelector(".muscle-tag").textContent = w.muscleGroup;
+
+            // Assign workout ID to all three buttons
+            card.querySelectorAll("button").forEach(button => {
+                button.dataset.id = w.id;
+            });
 
             dateGroup.appendChild(card);
         });
